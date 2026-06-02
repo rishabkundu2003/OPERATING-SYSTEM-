@@ -1,0 +1,434 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Text To Word</title></head><body><p>UNIX SHELL SCRIPT ASSIGNMENT&nbsp;&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN 1 Greet User According to System Time&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>hour=$(date +%H)&nbsp;</p>
+<p>&nbsp;</p>
+<p>if [ $hour -ge 5 ] &amp;&amp; [ $hour -lt 12 ]&nbsp;</p>
+<p>then&nbsp;</p>
+<p>&nbsp; &nbsp; echo "GOOD MORNING"&nbsp;</p>
+<p>elif [ $hour -ge 12 ] &amp;&amp; [ $hour -lt 17 ]&nbsp;</p>
+<p>then&nbsp;</p>
+<p>&nbsp; &nbsp; echo "GOOD AFTERNOON"&nbsp;</p>
+<p>elif [ $hour -ge 17 ] &amp;&amp; [ $hour -lt 21 ]&nbsp;</p>
+<p>then&nbsp;</p>
+<p>&nbsp; &nbsp; echo "GOOD EVENING"&nbsp;</p>
+<p>else&nbsp;</p>
+<p>&nbsp; &nbsp; echo "GOOD NIGHT"&nbsp;</p>
+<p>fi&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN 2 Rename Uppercase Files to Lowercase&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>for file in *&nbsp;</p>
+<p>do&nbsp;</p>
+<p>&nbsp; &nbsp; lower=$(echo "$file" | tr 'A-Z' 'a-z')&nbsp;</p>
+<p>&nbsp; &nbsp; mv "$file" "$lower" 2&gt;/dev/null&nbsp;</p>
+<p>done&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN 3 Count Lines and Words&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>echo "Enter text (Ctrl+D to stop):"&nbsp;</p>
+<p>wc&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN 4 Display Command Line Arguments&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>for arg in "$@"&nbsp;</p>
+<p>do&nbsp;</p>
+<p>&nbsp; &nbsp; echo "$arg"&nbsp;</p>
+<p>done&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN 5 Display User Information from /etc/passwd&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>echo "Enter username:"&nbsp;</p>
+<p>read user&nbsp;</p>
+<p>&nbsp;</p>
+<p>grep "^$user:" /etc/passwd&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN6 Store File Details in backup&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>ls -l &gt; backup&nbsp;</p>
+<p>echo "Saved in backup file"&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN7 Count Positive and Negative Numbers&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>pos=0&nbsp;</p>
+<p>neg=0&nbsp;</p>
+<p>&nbsp;</p>
+<p>for num in "$@"&nbsp;</p>
+<p>do&nbsp;</p>
+<p>&nbsp; &nbsp; if [ $num -ge 0 ]&nbsp;</p>
+<p>&nbsp; &nbsp; then&nbsp;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; pos=$((pos+1))&nbsp;</p>
+<p>&nbsp; &nbsp; else&nbsp;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; neg=$((neg+1))&nbsp;</p>
+<p>&nbsp; &nbsp; fi&nbsp;</p>
+<p>done&nbsp;</p>
+<p>&nbsp;</p>
+<p>echo "Positive = $pos"&nbsp;</p>
+<p>echo "Negative = $neg"&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN8 Save and Display who Output&nbsp;</p>
+<p>&nbsp;</p>
+<p>who | tee users.txt&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN9 Sort Input File into Output File&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;sort IN &gt; OUT&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN10 Copy One File to Another&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>echo "Source file:"&nbsp;</p>
+<p>read f1&nbsp;</p>
+<p>&nbsp;</p>
+<p>echo "Destination file:"&nbsp;</p>
+<p>read f2&nbsp;</p>
+<p>&nbsp;</p>
+<p>cp $f1 $f2&nbsp;</p>
+<p>echo "Copied"&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN11. Logged In Users&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>echo "Logged in users:"&nbsp;</p>
+<p>who&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN 12. lower.sh&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>for file in "$1"/*&nbsp;</p>
+<p>do&nbsp;</p>
+<p>&nbsp; &nbsp; base=$(basename "$file")&nbsp;</p>
+<p>&nbsp; &nbsp; lower=$(echo "$base" | tr 'A-Z' 'a-z')&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp; &nbsp; if [ -e "$1/$lower" ]&nbsp;</p>
+<p>&nbsp; &nbsp; then&nbsp;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; echo "Warning: Not overwriting $lower"&nbsp;</p>
+<p>&nbsp; &nbsp; else&nbsp;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; mv "$file" "$1/$lower"&nbsp;</p>
+<p>&nbsp; &nbsp; fi&nbsp;</p>
+<p>done&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN 13. Compile and Execute All C Files&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>for file in *.c&nbsp;</p>
+<p>do&nbsp;</p>
+<p>&nbsp; &nbsp; gcc $file -o temp&nbsp;</p>
+<p>&nbsp; &nbsp; ./temp&nbsp;</p>
+<p>done&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN14. Factorial Using Function&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>fact()&nbsp;</p>
+<p>{&nbsp;</p>
+<p>&nbsp; &nbsp; n=$1&nbsp;</p>
+<p>&nbsp; &nbsp; f=1&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp; &nbsp; while [ $n -gt 1 ]&nbsp;</p>
+<p>&nbsp; &nbsp; do&nbsp;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; f=$((f*n))&nbsp;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; n=$((n-1))&nbsp;</p>
+<p>&nbsp; &nbsp; done&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp; &nbsp; echo $f&nbsp;</p>
+<p>}&nbsp;</p>
+<p>&nbsp;</p>
+<p>fact $1&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN 15. Sum of Array Elements&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>echo "Number of elements:"&nbsp;</p>
+<p>read n&nbsp;</p>
+<p>&nbsp;</p>
+<p>sum=0&nbsp;</p>
+<p>&nbsp;</p>
+<p>for((i=0;i&lt;n;i++))&nbsp;</p>
+<p>do&nbsp;</p>
+<p>&nbsp; &nbsp; read arr[$i]&nbsp;</p>
+<p>&nbsp; &nbsp; sum=$((sum+arr[i]))&nbsp;</p>
+<p>done&nbsp;</p>
+<p>&nbsp;</p>
+<p>echo "Sum = $sum"&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN16. Words Whose First and Last Character Same&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>for word in $(cat FILE)&nbsp;</p>
+<p>do&nbsp;</p>
+<p>&nbsp; &nbsp; first=${word:0:1}&nbsp;</p>
+<p>&nbsp; &nbsp; last=${word: -1}&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp; &nbsp; if [ "$first" = "$last" ]&nbsp;</p>
+<p>&nbsp; &nbsp; then&nbsp;</p>
+<p>&nbsp; &nbsp; &nbsp; &nbsp; echo $word&nbsp;</p>
+<p>&nbsp; &nbsp; fi&nbsp;</p>
+<p>done&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN 17 AWK Word Frequency &ge; 5&nbsp;</p>
+<p>&nbsp;</p>
+<p>{&nbsp;</p>
+<p>for(i=1;i&lt;=NF;i++)&nbsp;</p>
+<p>count[$i]++&nbsp;</p>
+<p>}&nbsp;</p>
+<p>&nbsp;</p>
+<p>END{&nbsp;</p>
+<p>for(word in count)&nbsp;</p>
+<p>if(count[word]&gt;=5)&nbsp;</p>
+<p>print word,count[word]&nbsp;</p>
+<p>}&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN18. Delete .tmp Older Than 15 Days&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>find /root -name "*.tmp" -atime +15 -delete&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN19. Depict Orphan Process&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>(&nbsp;</p>
+<p>sleep 20 &amp;&nbsp;</p>
+<p>exit&nbsp;</p>
+<p>)&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN20. Display PID of init Process&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>ps -e | grep init&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN21. Employee Report Using AWK&nbsp;</p>
+<p>&nbsp;</p>
+<p>BEGIN{&nbsp;</p>
+<p>print "Employee Information"&nbsp;</p>
+<p>}&nbsp;</p>
+<p>&nbsp;</p>
+<p>{&nbsp;</p>
+<p>if($3&lt;500)&nbsp;</p>
+<p>c=$3*0.05&nbsp;</p>
+<p>else&nbsp;</p>
+<p>c=$3*0.10&nbsp;</p>
+<p>&nbsp;</p>
+<p>ts+=$3&nbsp;</p>
+<p>tc+=c&nbsp;</p>
+<p>n++&nbsp;</p>
+<p>&nbsp;</p>
+<p>print $1,$2,$3,$4,c&nbsp;</p>
+<p>}&nbsp;</p>
+<p>&nbsp;</p>
+<p>END{&nbsp;</p>
+<p>print "Employees =",n&nbsp;</p>
+<p>print "Total Salary =",ts&nbsp;</p>
+<p>print "Total Commission =",tc&nbsp;</p>
+<p>}&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN22. Gross Salary&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>read basic&nbsp;</p>
+<p>&nbsp;</p>
+<p>if [ $basic -lt 1500 ]&nbsp;</p>
+<p>then&nbsp;</p>
+<p>hra=$((basic/10))&nbsp;</p>
+<p>da=$((basic*90/100))&nbsp;</p>
+<p>else&nbsp;</p>
+<p>hra=500&nbsp;</p>
+<p>da=$((basic*98/100))&nbsp;</p>
+<p>fi&nbsp;</p>
+<p>&nbsp;</p>
+<p>gross=$((basic+hra+da))&nbsp;</p>
+<p>&nbsp;</p>
+<p>echo "Gross Salary = $gross"&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN23. Merge Two Arrays Using Function&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>merge()&nbsp;</p>
+<p>{&nbsp;</p>
+<p>&nbsp; &nbsp; arr=("${a[@]}" "${b[@]}")&nbsp;</p>
+<p>&nbsp; &nbsp; echo "${arr[@]}"&nbsp;</p>
+<p>}&nbsp;</p>
+<p>&nbsp;</p>
+<p>a=(1 2 3)&nbsp;</p>
+<p>b=(4 5 6)&nbsp;</p>
+<p>&nbsp;</p>
+<p>merge&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN24 AWK Count Word Occurrence&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>echo "Enter word:"&nbsp;</p>
+<p>read word&nbsp;</p>
+<p>&nbsp;</p>
+<p>echo "Enter filename:"&nbsp;</p>
+<p>read file&nbsp;</p>
+<p>&nbsp;</p>
+<p>awk -v w="$word" '&nbsp;</p>
+<p>{&nbsp;</p>
+<p>for(i=1;i&lt;=NF;i++)&nbsp;</p>
+<p>if($i==w)&nbsp;</p>
+<p>c++&nbsp;</p>
+<p>}&nbsp;</p>
+<p>END{&nbsp;</p>
+<p>print c&nbsp;</p>
+<p>}' $file&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN25. Output of Script&nbsp;</p>
+<p>&nbsp;</p>
+<p>a="*"&nbsp;</p>
+<p>b=a&nbsp;</p>
+<p>echo $b&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN26. Output of Script&nbsp;</p>
+<p>&nbsp;</p>
+<p>a=*&nbsp;</p>
+<p>echo $a&nbsp;</p>
+<p>echo "a"&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN27. Output of&nbsp;</p>
+<p>echo $$&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN28. Output of Script&nbsp;</p>
+<p>&nbsp;</p>
+<p>IFS=+&nbsp;</p>
+<p>set economists+are+seldom+right&nbsp;</p>
+<p>echo $3 $4 $#&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN29. Output of Script&nbsp;</p>
+<p>&nbsp;</p>
+<p>a=b&nbsp;</p>
+<p>b=c=d=c&nbsp;</p>
+<p>&nbsp;</p>
+<p>echo $b&nbsp;</p>
+<p>echo $d&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN30. Menu Driven Program&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>echo "1.LS"&nbsp;</p>
+<p>echo "2.DATE"&nbsp;</p>
+<p>echo "3.PROCESS"&nbsp;</p>
+<p>echo "4.USERS"&nbsp;</p>
+<p>echo "5.PWD"&nbsp;</p>
+<p>echo "6.EXIT"&nbsp;</p>
+<p>&nbsp;</p>
+<p>read ch&nbsp;</p>
+<p>&nbsp;</p>
+<p>case $ch in&nbsp;</p>
+<p>1) ls;;&nbsp;</p>
+<p>2) date;;&nbsp;</p>
+<p>3) ps;;&nbsp;</p>
+<p>4) who;;&nbsp;</p>
+<p>5) pwd;;&nbsp;</p>
+<p>6) exit;;&nbsp;</p>
+<p>*) echo "Invalid Option";;&nbsp;</p>
+<p>esac&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN31. Check Valid User&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>read user&nbsp;</p>
+<p>&nbsp;</p>
+<p>if grep "^$user:" /etc/passwd &gt; /dev/null&nbsp;</p>
+<p>then&nbsp;</p>
+<p>&nbsp; &nbsp; echo "Valid User"&nbsp;</p>
+<p>else&nbsp;</p>
+<p>&nbsp; &nbsp; echo "Invalid User"&nbsp;</p>
+<p>fi&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN32. Create File of Logged In Users&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>who &gt; users.txt&nbsp;</p>
+<p>&nbsp;</p>
+<p>echo "Saved"&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN33. Sort Two Files and Merge&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>read f1&nbsp;</p>
+<p>read f2&nbsp;</p>
+<p>read out&nbsp;</p>
+<p>&nbsp;</p>
+<p>sort $f1 &gt; temp1&nbsp;</p>
+<p>sort $f2 &gt; temp2&nbsp;</p>
+<p>&nbsp;</p>
+<p>cat temp1 temp2 &gt; $out&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN34. Employee Record Menu Program&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>while true&nbsp;</p>
+<p>do&nbsp;</p>
+<p>echo "1.Search"&nbsp;</p>
+<p>echo "2.Display"&nbsp;</p>
+<p>echo "3.Append"&nbsp;</p>
+<p>echo "4.Exit"&nbsp;</p>
+<p>&nbsp;</p>
+<p>read ch&nbsp;</p>
+<p>&nbsp;</p>
+<p>case $ch in&nbsp;</p>
+<p>&nbsp;</p>
+<p>1)&nbsp;</p>
+<p>read eno&nbsp;</p>
+<p>grep "^$eno" emp.txt&nbsp;</p>
+<p>;;&nbsp;</p>
+<p>&nbsp;</p>
+<p>2)&nbsp;</p>
+<p>awk '{print $1,$3}' emp.txt&nbsp;</p>
+<p>;;&nbsp;</p>
+<p>&nbsp;</p>
+<p>3)&nbsp;</p>
+<p>echo "Enter record:"&nbsp;</p>
+<p>read rec&nbsp;</p>
+<p>echo $rec &gt;&gt; emp.txt&nbsp;</p>
+<p>;;&nbsp;</p>
+<p>&nbsp;</p>
+<p>4)&nbsp;</p>
+<p>exit&nbsp;</p>
+<p>;;&nbsp;</p>
+<p>esac&nbsp;</p>
+<p>done&nbsp;</p>
+<p>&nbsp;</p>
+<p>QN35. Count Blanks in a Sentence&nbsp;</p>
+<p>&nbsp;</p>
+<p>#!/bin/bash&nbsp;</p>
+<p>&nbsp;</p>
+<p>echo "Enter sentence:"&nbsp;</p>
+<p>read line&nbsp;</p>
+<p>&nbsp;</p>
+<p>count=$(echo "$line" | grep -o " " | wc -l)&nbsp;</p>
+<p>&nbsp;</p>
+<p>echo "Blank Spaces = $count"</p></body></html>
